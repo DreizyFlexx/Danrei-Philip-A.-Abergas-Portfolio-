@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Danrei Philip A. Abergas — Portfolio</title>
+
+  <!-- Poppins font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root{
+      --bg:#0d0d0d;
+      --card:#0f1316;
+      --accent:#00c3ff;
+      --muted:#bfc9d1;
+      --glass: rgba(255,255,255,0.04);
+      --nav-height:72px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,Arial;
+      background:var(--bg);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    .nav {
+      position:fixed;
+      top:0; left:0; right:0;
+      height:var(--nav-height);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 6%;
+      background:rgba(10,12,14,0.85);
+      z-index:1000;
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(255,255,255,0.02);
+    }
+    .brand { color:var(--accent); font-weight:700; letter-spacing:0.6px; font-size:18px; }
+    .nav-links { display:flex; gap:20px; align-items:center; }
+    .nav-links a{ color:#eaf6ff; font-weight:500; text-decoration:none; opacity:0.95; transition:all .18s ease; font-size:15px; }
+    .nav-links a:hover{ color:var(--accent); transform:translateY(-2px); opacity:1; }
+
+    /* Hamburger */
+    .hamburger {
+      display:none;
+      font-size:22px;
+      color:#fff;
+      cursor:pointer;
+      background:transparent;
+      border:0;
+    }
+
+    /* Mobile menu (slide down) */
+    .hamburger {
+      display: none;
+}
+  @media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+  }
+} 
+
+/* Hamburger - hidden by default, shown in mobile */
+.hamburger {
+  display: none;
+  font-size: 22px;
+  color: #fff;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+/* Show hamburger and hide desktop links on mobile */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}
+
+
+    .mobile-menu {
+      display:none;
+      position:fixed;
+      top:var(--nav-height);
+      left:0;
+      right:0;
+      background:rgba(5,7,9,0.98);
+      flex-direction:column;
+      text-align:center;
+      padding:10px 0;
+      transform-origin:top;
+      transition:transform .28s cubic-bezier(.2,.8,.2,1), opacity .22s;
+      opacity:0;
+      transform:scaleY(0);
+      z-index:990;
+    }
+    .mobile-menu.show {
+      display:flex;
+      opacity:1;
+      transform:scaleY(1);
+    }
+    .mobile-menu a {
+      display:block;
+      padding:14px 18px;
+      color:#eaf6ff;
+      font-weight:600;
+      text-decoration:none;
+      transition:all .15s;
+      border-top:1px solid rgba(255,255,255,0.02);
+    }
+    .mobile-menu a:hover {
+      color:var(--accent);
+      background:rgba(255,255,255,0.03);
+    }
+
+    /* SECTION BASE */
+    section{ padding:110px 6%; position:relative; min-height:380px; scroll-margin-top: calc(var(--nav-height) + 10px); }
+
+    /* HERO */
+    .hero {
+      display:flex;
+      align-items:center;
+      gap:40px;
+      justify-content:space-between;
+      min-height:calc(100vh - var(--nav-height));
+      padding-top:var(--nav-height);
+    }
+    .hero-left{ max-width:58%; }
+    .intro-small{ color:var(--muted); margin-bottom:8px; font-weight:500; letter-spacing:0.4px; }
+    .hero-title{ font-size:46px; margin:6px 0 10px; line-height:1.02; font-weight:800; color:#fff; }
+    .hero-sub{ font-size:18px; color:#dfe9ee; max-width:620px; margin-bottom:18px; }
+    .btn-resume{
+      display:inline-block;
+      background:var(--accent);
+      color:#001;
+      padding:12px 20px;
+      border-radius:10px;
+      font-weight:700;
+      box-shadow:0 6px 24px rgba(0,195,255,0.12);
+      text-decoration:none;
+    }
+    .hero-right { width:340px; flex-shrink:0; position:relative; display:flex; justify-content:center; align-items:center; }
+    .profile {
+      width:320px; height:320px; border-radius:16px;
+      object-fit:cover; border:3px solid var(--accent);
+      box-shadow:0 10px 40px rgba(0,0,0,0.6);
+      animation:float 4s ease-in-out infinite;
+      background:#111;
+    }
+
+    @keyframes float {
+      0%{ transform:translateY(0) }
+      50%{ transform:translateY(-10px) }
+      100%{ transform:translateY(0) }
+    }
+
+    /* ABOUT */
+    .about-wrap{ display:flex; gap:32px; align-items:flex-start; }
+    .about-photo { width:300px; flex-shrink:0; border-radius:12px; border:3px solid var(--accent); overflow:hidden; }
+    .about-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .about-body{ max-width:760px; text-align:left; }
+    .about-body h2{ color:var(--accent); margin-bottom:8px; font-size:28px; }
+    .about-body p{ color:#d6dfe6; margin-bottom:14px; }
+    .meta-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:8px; }
+    .meta { background:var(--glass); padding:12px; border-radius:8px; color:#e7f6ff; font-weight:600; font-size:14px; }
+
+    /* FRAMEWORKS */
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(6, minmax(0,1fr));
+      gap:14px;
+      max-width:980px;
+      margin:20px auto 0;
+    }
+    .skill {
+      background:rgba(255,255,255,0.03);
+      border-radius:10px;
+      padding:14px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      font-weight:600;
+      color:#eaf6ff;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .skill i{ font-size:28px; color:var(--accent); margin-bottom:8px; }
+    .skill:hover{ transform:translateY(-6px); box-shadow:0 10px 30px rgba(0,195,255,0.08); }
+
+    /* PROJECTS (Websites) - 4 cards */
+    .projects-grid {
+      max-width:1100px;
+      margin:24px auto 0;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:22px;
+    }
+    .proj-card{
+      background:rgba(255,255,255,0.03);
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 8px 30px rgba(0,0,0,0.6);
+      transition:transform .22s ease, box-shadow .22s ease;
+      text-align:left;
+    }
+    .proj-card:hover{ transform:translateY(-8px); box-shadow:0 18px 50px rgba(0,195,255,0.10); }
+    .proj-visual{ width:100%; height:220px; background:#0b0d0e; display:block; object-fit:cover; }
+    .proj-body{ padding:16px 18px 20px; }
+    .proj-body h3{ margin:4px 0 8px; color:#fff; font-size:18px; }
+    .proj-body p{ color:#cbdce6; font-size:14px; margin:0; }
+
+    /* SOCIALS */
+    .socials { display:flex; gap:18px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:14px; }
+    .socials a{ color:#eaf6ff; font-weight:600; padding:10px 14px; border-radius:10px; text-decoration:none; background:rgba(255,255,255,0.02); transition:all .16s; }
+    .socials a:hover{ color:var(--accent); transform:translateY(-4px); box-shadow:0 8px 30px rgba(0,195,255,0.06); }
+
+    /* WAVES - dual animated layers (placed at bottom of each section) */
+    .wave-wrap{ position:absolute; left:0; right:0; bottom:0; height:110px; overflow:hidden; pointer-events:none; }
+    .wave-svg{ display:block; width:200%; height:110px; transform:translate3d(0,0,0); }
+    .wave-layer{ animation:waveMove 10s linear infinite; transform-origin:0 0; }
+    .wave-layer.slow{ animation-duration:18s; opacity:0.32; }
+    .wave-layer.fast{ animation-duration:10s; opacity:0.62; }
+
+    @keyframes waveMove { 0%{ transform:translateX(0);} 100%{ transform:translateX(-50%);} }
+
+    /* RESPONSIVE */
+    @media (max-width:1000px){
+      .hero{ flex-direction:column-reverse; gap:18px; padding-top:40px; min-height:auto;}
+      .hero-left{ max-width:100%; text-align:center; }
+      .hero-right{ width:220px; }
+      .profile{ width:220px; height:220px; }
+      .about-wrap{ flex-direction:column; text-align:center; }
+      .about-body{ text-align:center; }
+      .skills-grid{ grid-template-columns:repeat(4,1fr); }
+      .projects-grid{ grid-template-columns:1fr; }
+    }
+    @media (max-width:520px){
+      .skills-grid{ grid-template-columns:repeat(2,1fr); gap:10px; }
+      section{ padding:80px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" role="navigation" aria-label="Main">
+    <div class="brand">Danrei Philip A. Abergas</div>
+
+    <!-- desktop links -->
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Frameworks</a>
+      <a href="#projects">Websites</a>
+      <a href="#socials">Socials</a>
+    </nav>
+
+    <!-- hamburger for mobile -->
+    <button class="hamburger" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <!-- Mobile Menu (hidden by default) -->
+  <nav id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Frameworks</a>
+    <a href="#projects">Websites</a>
+    <a href="#socials">Socials</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="intro-small">Hello, I'm</div>
+        <div class="hero-title">Danrei Philip A. Abergas</div>
+        <div class="hero-sub">Aspiring web developer — I build clean, responsive websites and user-friendly interfaces. Fast learner, problem solver, and detail-oriented.</div>
+        <a class="btn-resume" href="#" download>Download Resume</a>
+      </div>
+
+      <div class="hero-right">
+        <!-- placeholder image file: profile.jpg -->
+        <img class="profile" src="images/profile1.jpg" alt="Danrei Philip A. Abergas — profile photo">
+      </div>
+    </div>
+
+    <!-- waves -->
+    <div class="wave-wrap" aria-hidden="true">
+      <svg class="wave-svg" viewBox="0 0 1200 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decorative waves">
+        <g class="wave-layer fast">
+          <path fill="#00c3ff" d="M0,40 C150,120 350,0 600,40 C850,80 1050,10 1200,40 L1200,110 L0,110 Z"></path>
+        </g>
+        <g class="wave-layer slow">
+          <path fill="#00c3ff" d="M0,70 C200,10 400,120 600,70 C800,20 1000,90 1200,70 L1200,110 L0,110 Z"></path>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-label="About">
+    <div class="about-wrap">
+      <div class="about-photo">
+        <!-- placeholder image file: about.jpg -->
+        <img src="images/profile.jpg" alt="About — Danrei photo">
+      </div>
+
+      <div class="about-body">
+        <h2>About Me</h2>
+        <p>I’m Danrei Philip A. Abergas — a web developer focusing on modern front-end development and clean UI. I enjoy turning ideas into polished websites and learning new technologies to improve my craft.</p>
+
+        <div class="meta-grid">
+          <div class="meta">Education: BSCS — ICCT COLLEGES</div>
+          <div class="meta">Location: 4745 Peralta St, Sta Mesa Manila</div>
+          <div class="meta">Expertise: Front-End / Web Designer</div>
+          <div class="meta">Tools: VSCode · Chrome DevTools · Git</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- waves -->
+    <div class="wave-wrap" aria-hidden="true">
+      <svg class="wave-svg" viewBox="0 0 1200 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decorative waves">
+        <g class="wave-layer fast">
+          <path fill="#00c3ff" d="M0,40 C150,120 350,0 600,40 C850,80 1050,10 1200,40 L1200,110 L0,110 Z"></path>
+        </g>
+        <g class="wave-layer slow">
+          <path fill="#00c3ff" d="M0,70 C200,10 400,120 600,70 C800,20 1000,90 1200,70 L1200,110 L0,110 Z"></path>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- FRAMEWORKS / SKILLS -->
+  <section id="skills" aria-label="Frameworks and Skills">
+    <h2 style="color:var(--accent); margin-bottom:12px;">Frameworks & Skills</h2>
+    <div class="skills-grid">
+      <div class="skill"><i class="fab fa-figma" aria-hidden="true"></i> Figma</div>
+      <div class="skill"><i class="fab fa-html5" aria-hidden="true"></i> HTML5</div>
+      <div class="skill"><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS3</div>
+      <div class="skill"><i class="fab fa-js" aria-hidden="true"></i> JavaScript</div>
+      <div class="skill"><i class="fab fa-react" aria-hidden="true"></i> React</div>
+      <div class="skill"><i class="fab fa-php" aria-hidden="true"></i> PHP</div>
+      <div class="skill"><i class="fas fa-database" aria-hidden="true"></i> MySQL</div>
+      <div class="skill"><i class="fas fa-server" aria-hidden="true"></i> Apache</div>
+      <div class="skill"><i class="fas fa-server" aria-hidden="true"></i> XAMPP</div>
+      <div class="skill"><i class="fas fa-code" aria-hidden="true"></i> jQuery</div>
+      <div class="skill"><i class="fas fa-exchange-alt" aria-hidden="true"></i> AJAX</div>
+      <div class="skill"><i class="fas fa-paint-brush" aria-hidden="true"></i> Canva</div>
+    </div>
+
+
+    <!-- waves -->
+    <div class="wave-wrap" aria-hidden="true">
+      <svg class="wave-svg" viewBox="0 0 1200 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decorative waves">
+        <g class="wave-layer fast">
+          <path fill="#00c3ff" d="M0,40 C150,120 350,0 600,40 C850,80 1050,10 1200,40 L1200,110 L0,110 Z"></path>
+        </g>
+        <g class="wave-layer slow">
+          <path fill="#00c3ff" d="M0,70 C200,10 400,120 600,70 C800,20 1000,90 1200,70 L1200,110 L0,110 Z"></path>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PROJECTS -> Websites (4 cards) -->
+  <section id="projects" aria-label="Websites">
+    <h2 style="color:var(--accent); margin-bottom:10px;">Websites</h2>
+    <div class="projects-grid">
+      <article class="proj-card" aria-labelledby="p1-title">
+        <img class="proj-visual" src="images/abscs.png" alt="Consultancy website screenshot">
+        <div class="proj-body">
+          <h3 id="p1-title">ASBCS</h3>
+          <p>Abergas Sajise Bookkeeping & Consultancy Services (ASBCS).</p>
+        </div>
+      </article>
+
+      <article class="proj-card" aria-labelledby="p2-title">
+        <img class="proj-visual" src="images/abergas.png" alt="Ceiling website screenshot">
+        <div class="proj-body">
+          <h3 id="p2-title">D.E Abergas Ceiling Contractor</h3>
+          <p>Design and install premium ceiling systems for residential, commercial, and industrial clients..</p>
+        </div>
+      </article>
+
+      <article class="proj-card" aria-labelledby="p3-title">
+        <a href="https://danreiphilipcaelinails.liveblog365.com/"><img class="proj-visual" src="images/caeli.png" alt="Blog website screenshot"></a>
+        <div class="proj-body">
+          <h3 id="p3-title">Goddess Nails by Caeli</h3>
+          <p>Specialize in luxury nail services such as extensions, nail art, and unique custom designs.</p>
+        </div>
+      </article>
+
+      <article class="proj-card" aria-labelledby="p4-title">
+        <img class="proj-visual" src="images/supply.png" alt="Business site screenshot">
+        <div class="proj-body">
+          <h3 id="p4-title">1016 Supply Co.</h3>
+          <p>Streetwear Made for Culture. Wear the Statement.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- waves -->
+    <div class="wave-wrap" aria-hidden="true">
+      <svg class="wave-svg" viewBox="0 0 1200 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decorative waves">
+        <g class="wave-layer fast">
+          <path fill="#00c3ff" d="M0,40 C150,120 350,0 600,40 C850,80 1050,10 1200,40 L1200,110 L0,110 Z"></path>
+        </g>
+        <g class="wave-layer slow">
+          <path fill="#00c3ff" d="M0,70 C200,10 400,120 600,70 C800,20 1000,90 1200,70 L1200,110 L0,110 Z"></path>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SOCIALS -->
+  <section id="socials" aria-label="Socials & Contact">
+    <h2 style="color:var(--accent);">Let's Connect</h2>
+    <div class="socials" role="list">
+  <a href="https://facebook.com/danrei.abergas" target="_blank" role="listitem" rel="noopener">
+    <i class="fab fa-facebook" aria-hidden="true"></i>&nbsp; Facebook
+  </a>
+  <a href="https://linkedin.com/in/danreiabergas" target="_blank" role="listitem" rel="noopener">
+    <i class="fab fa-linkedin" aria-hidden="true"></i>&nbsp; LinkedIn
+  </a>
+  <a href="https://github.com/danreiabergas" target="_blank" role="listitem" rel="noopener">
+    <i class="fab fa-github" aria-hidden="true"></i>&nbsp; GitHub
+  </a>
+  <a href="mailto:danreiphilipabergas@gmail.com" role="listitem">
+    <i class="fas fa-envelope" aria-hidden="true"></i>&nbsp; Email
+  </a>
+</div>
+  </section>
+
+  <!-- JS: toggle mobile menu + smooth scroll + accessibility handling -->
+  <script>
+    (function(){
+      const hamburger = document.querySelector('.hamburger');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+
+      // Toggle function
+      function setMenu(open) {
+        if (open) {
+          mobileMenu.classList.add('show');
+          mobileMenu.setAttribute('aria-hidden','false');
+          hamburger.setAttribute('aria-expanded','true');
+          hamburger.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
+          // prevent page from jumping under menu on small screens
+          document.body.style.overflow = 'hidden';
+        } else {
+          mobileMenu.classList.remove('show');
+          mobileMenu.setAttribute('aria-hidden','true');
+          hamburger.setAttribute('aria-expanded','false');
+          hamburger.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+          document.body.style.overflow = '';
+        }
+      }
+
+      // When hamburger clicked
+      hamburger.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.contains('show');
+        setMenu(!isOpen);
+      });
+
+      // Close mobile menu when any mobile link clicked (and smooth scroll)
+      mobileLinks.forEach(link=>{
+        link.addEventListener('click', (e)=>{
+          // Use smooth scroll behavior for anchors
+          const href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            const target = document.querySelector(href);
+            if (target) {
+              e.preventDefault();
+              const top = target.getBoundingClientRect().top + window.pageYOffset - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 72);
+              window.scrollTo({ top, behavior:'smooth' });
+            }
+          }
+          setMenu(false);
+        });
+      });
+
+      // Desktop nav smooth scrolling
+      navLinks.forEach(link=>{
+        link.addEventListener('click', (e)=>{
+          const href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            const target = document.querySelector(href);
+            if (target) {
+              e.preventDefault();
+              const top = target.getBoundingClientRect().top + window.pageYOffset - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 72);
+              window.scrollTo({ top, behavior:'smooth' });
+            }
+          }
+        });
+      });
+
+      // Close menu on Escape key
+      document.addEventListener('keydown', (e)=>{
+        if (e.key === 'Escape' && mobileMenu.classList.contains('show')) {
+          setMenu(false);
+        }
+      });
+
+      // Ensure menu closes when resizing to desktop
+      window.addEventListener('resize', ()=>{
+        if (window.innerWidth > 768 && mobileMenu.classList.contains('show')) {
+          setMenu(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
